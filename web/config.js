@@ -1,1 +1,1 @@
-window.MMORPG_API_BASE = "http://localhost:8080";
+window.MMORPG_API_BASE = "https://projeto-mmorpg-server.onrender.com";
