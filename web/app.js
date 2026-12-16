@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:8080";
+const API_BASE = (window.MMORPG_API_BASE || "http://localhost:8080").replace(/\/+$/, "");
 const TOKEN_KEY = "mmorpg_jwt_token";
 const EMAIL_KEY = "mmorpg_account_email";
 

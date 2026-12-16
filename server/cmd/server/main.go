@@ -12,6 +12,7 @@ import (
 	"github.com/joho/godotenv"
 
 	"projeto-mmorpg/server/internal/api"
+	"projeto-mmorpg/server/internal/db"
 	"projeto-mmorpg/server/internal/game"
 )
 
@@ -48,7 +49,7 @@ func main() {
 		dsn = fmt.Sprintf("postgres://%s:%s@%s:%s/%s?sslmode=disable", user, pass, host, port, dbName)
 	}
 
-	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	ctx, cancel := context.WithTimeout(context.Background(), 15*time.Second)
 	defer cancel()
 
 	pool, err := pgxpool.New(ctx, dsn)
@@ -58,11 +59,18 @@ func main() {
 	defer pool.Close()
 
 	if err := pool.Ping(ctx); err != nil {
-		log.Fatalf("não foi possível ligar ao PostgreSQL (verifique 'docker compose ps'): %v", err)
+		log.Fatalf("não foi possível ligar ao PostgreSQL: %v", err)
+	}
+
+	if err := db.EnsureSchema(ctx, pool); err != nil {
+		log.Fatalf("erro ao inicializar esquema da base de dados: %v", err)
 	}
 
 	jwtSecret := envOrDefault("JWT_SECRET", "troque_esta_chave_secreta_em_producao")
-	port := envOrDefault("SERVER_PORT", "8080")
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = envOrDefault("SERVER_PORT", "8080")
+	}
 
 	handler := &api.Handler{
 		DB:        pool,
@@ -80,7 +88,7 @@ func main() {
 	mux.HandleFunc("GET /ws", hub.HandleWS)
 
 	addr := ":" + port
-	log.Printf("Servidor MMORPG (HTTP + WebSocket) ligado ao PostgreSQL em http://localhost%s", addr)
+	log.Printf("Servidor MMORPG (HTTP + WebSocket) ligado ao PostgreSQL em http://0.0.0.0%s", addr)
 	if err := http.ListenAndServe(addr, corsMiddleware(mux)); err != nil {
 		log.Fatalf("erro no servidor HTTP: %v", err)
 	}

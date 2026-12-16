@@ -3,8 +3,12 @@ config_version=5
 [application]
 
 config/name="Projeto MMORPG"
-run/main_scene="res://scenes/world.tscn"
+run/main_scene="res://scenes/login.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[autoload]
+
+Session="*res://scripts/session.gd"
 
 [display]
 
