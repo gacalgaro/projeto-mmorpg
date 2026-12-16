@@ -1,0 +1,19 @@
+# Variáveis de ambiente e segredos
+.env
+*.env
+
+# Godot 4 (cache local)
+client/.godot/
+client/export_presets.cfg
+
+# Go (binários compilados)
+server/bin/
+server/mmorpg-server
+*.exe
+
+# Docker / Banco local
+infra/pgdata/
+
+# Arquivos de sistema (macOS e Windows)
+.DS_Store
+Thumbs.db

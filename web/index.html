@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projeto MMORPG — Portal Oficial</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <span class="brand-emblem">⚔</span>
+        <div>
+          <h1>Projeto MMORPG</h1>
+          <p class="subtitle">Mundo persistente • Crafting • Realms Hardcore &amp; PvP</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="server-status" class="status-pill status-loading">A verificar servidor...</span>
+        <a href="#download" class="btn btn-secondary">Transferir Cliente</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-header">
+        <h2>Mundos Disponíveis (Realms)</h2>
+        <p>Uma única conta dá acesso aos dois servidores. Cada personagem, economia e mercado é isolado por mundo.</p>
+      </div>
+      <div id="realms-grid" class="realms-grid">
+        <div class="card">A carregar mundos...</div>
+      </div>
+    </section>
+
+    <section class="section" id="account-section">
+      <div id="auth-view" class="card auth-card">
+        <div class="tabs">
+          <button type="button" class="tab active" data-tab="login">Entrar na Conta</button>
+          <button type="button" class="tab" data-tab="register">Criar Nova Conta</button>
+        </div>
+
+        <form id="login-form" class="form">
+          <label>
+            E-mail
+            <input type="email" id="login-email" placeholder="eldrin@mmorpg.local" required />
+          </label>
+          <label>
+            Palavra-passe
+            <input type="password" id="login-password" placeholder="••••••" minlength="6" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Entrar</button>
+        </form>
+
+        <form id="register-form" class="form hidden">
+          <label>
+            E-mail
+            <input type="email" id="register-email" placeholder="aventureiro@exemplo.com" required />
+          </label>
+          <label>
+            Palavra-passe (mín. 6 caracteres)
+            <input type="password" id="register-password" placeholder="Crie uma palavra-passe" minlength="6" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Criar Conta Gratuita</button>
+        </form>
+
+        <p id="auth-feedback" class="feedback"></p>
+      </div>
+
+      <div id="dashboard-view" class="hidden">
+        <div class="dashboard-header card">
+          <div>
+            <span class="eyebrow">Sessão iniciada</span>
+            <h2 id="account-email-display">—</h2>
+          </div>
+          <button type="button" id="logout-btn" class="btn btn-danger">Terminar Sessão</button>
+        </div>
+
+        <div class="dashboard-grid">
+          <div class="card">
+            <h3>Criar Novo Personagem</h3>
+            <form id="create-char-form" class="form">
+              <label>
+                Nome do Personagem (3 a 32 caracteres)
+                <input type="text" id="char-name" placeholder="Ex.: Thorin" minlength="3" maxlength="32" required />
+              </label>
+              <label>
+                Servidor (Realm)
+                <select id="char-realm" required></select>
+              </label>
+              <button type="submit" class="btn btn-primary">Forjar Personagem</button>
+            </form>
+            <p id="char-feedback" class="feedback"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-title-row">
+              <h3>Os Seus Personagens</h3>
+              <button type="button" id="refresh-chars-btn" class="btn btn-secondary btn-sm">Atualizar</button>
+            </div>
+            <div id="characters-list" class="characters-list">
+              <p class="muted">A carregar personagens...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="download">
+      <div class="section-header">
+        <h2>Transferir o Jogo</h2>
+        <p>Crie a sua conta acima e entre no mundo através do cliente instalável.</p>
+      </div>
+      <div class="download-grid">
+        <div class="card">
+          <span class="badge badge-gold">Fase 1 — PC (Prioritário)</span>
+          <h3>Windows, macOS e Linux</h3>
+          <p class="muted">Cliente nativo Godot 4.8 em desenvolvimento local. O instalador oficial ficará disponível aqui na Fase 6.</p>
+          <button type="button" class="btn btn-secondary" disabled>Instalador em breve (Fase 6)</button>
+        </div>
+        <div class="card">
+          <span class="badge badge-blue">Fase 2 — Mobile (Cross-Play)</span>
+          <h3>Android e iOS</h3>
+          <p class="muted">Mesma conta, mesmos servidores e progresso partilhado com jogadores de PC após a estabilização do MVP.</p>
+          <button type="button" class="btn btn-secondary" disabled>Versão Mobile planeada (Fase 7)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Projeto MMORPG Indie • Arquitetura ARM64 pronta para Cloud Free Tier e Raspberry Pi</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
